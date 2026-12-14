@@ -16,8 +16,9 @@ quita los enlaces caídos y excluye los canales de cable de pago.
 Funciona igual en VLC para iPhone/iPad (Red → Flujo de red) y en Android.
 
 ## Notas
-- TVN, Canal 13, Chilevisión, La Red, Mega, 24 Horas y T13 en vivo tienen bloqueo geográfico:
-  funcionan desde Chile (o con IP chilena). Se conservan aunque la prueba automática falle.
+- Solo se incluyen señales publicadas por los propios canales. Las retransmisiones desde servidores
+  de terceros (IP sin dominio, redes de operadores de cable) se excluyen. TVN, Canal 13, Chilevisión,
+  La Red y Mega se ven gratis en sus sitios y apps oficiales.
 - Los canales marcados `[Not 24/7]` solo transmiten en ciertos horarios.
 - Guía de programación (EPG) incluida en la cabecera (`x-tvg-url`).
 - Para actualizar a mano: pestaña **Actions → Actualizar lista → Run workflow**,

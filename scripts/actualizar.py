@@ -11,6 +11,9 @@ PAGADOS = re.compile(r"cartoon network|cinecanal|comedy central|discovery|disney
     r"\bE! |espn|food network|hgtv|lifetime|mtv|national geographic|nick|star channel|"
     r"\btcm\b|telemundo|\btlc\b|\btnt\b|tooncast|usa network|zona latina|via x", re.I)
 
+# Retransmisiones no oficiales: servidores con IP desnuda o redes de operadores de cable.
+NO_OFICIAL = re.compile(r"^https?://(\d{1,3}(\.\d{1,3}){3}(:\d+)?/|[^/]*(vtrplay|clarovtr|bitel\.com\.pe))", re.I)
+
 ABIERTA = {"TVN (Chile)", "Mega (Chile)", "Canal 13 (Chile)", "ChileVision", "La Red",
            "TV+", "TV Chile", "TVN3", "Mega 2", "Mega Ficcion", "UCV TV", "Telecanal"}
 NOTICIAS = {"News", "Business"}
@@ -53,7 +56,7 @@ while i < len(lineas):
         if j < len(lineas):
             nombre = l.rsplit(",", 1)[1]
             cat = (re.search(r'group-title="([^"]*)"', l) or [None, ""])[1]
-            if not PAGADOS.search(nombre):
+            if not PAGADOS.search(nombre) and not NO_OFICIAL.search(lineas[j].strip()):
                 entradas.append((nombre, cat, l, extra, lineas[j].strip()))
         i = j + 1
     else:
